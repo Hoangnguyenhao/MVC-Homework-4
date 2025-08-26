@@ -1,0 +1,18 @@
+﻿@model MvcMovies.Models.Movie
+@{
+    ViewData["Title"] = Model.Title;
+}
+<div class="card shadow-sm">
+    <img src="@Model.ImageUrl" class="card-img-top" alt="@Model.Title" />
+    <div class="card-body">
+        <h3>@Model.Title (@Model.ReleaseYear)</h3>
+        <p>@Model.ShortDescription</p>
+        <p><strong>Director:</strong> @Model.Director</p>
+        <p><strong>Price:</strong> $@Model.Price</p>
+        <p>
+            <a href="@Model.TrailerUrl" target="_blank" class="btn btn-danger">Watch Trailer</a>
+            <a href="@Model.WatchUrl" target="_blank" class="btn btn-success">Watch Online</a>
+        </p>
+        <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
